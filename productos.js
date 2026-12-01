@@ -53,7 +53,9 @@ const PRODUCTS = {
     {img:"imagenes/velones/velon-navideno.jpg", title:"Velón Navideño", tag:"Navidad", isNew:true, added:"2026-10-28"},
     {img:"imagenes/velones/difusor-aromas-ceramica.jpg", title:"Difusor de Aromas", tag:"Para el hogar", isNew:true, added:"2026-11-10"},
     {img:"imagenes/velones/velon-renos-navidad.jpg", title:"Velón de Renos", tag:"Navidad", desc:"Velón con reno, copos de nieve y campanita en relieve. Disponible en verde oscuro, verde menta y blanco.", isNew:true, added:"2026-11-17"},
-    {img:"imagenes/velones/velas-arbol-esfera-navidad.jpg", title:"Velas Navideñas", tag:"Navidad", desc:"Vela de arbolito y vela esfera con casita nevada en relieve. Se venden por separado.", isNew:true, added:"2026-11-17"}
+    {img:"imagenes/velones/velas-arbol-esfera-navidad.jpg", title:"Velas Navideñas", tag:"Navidad", desc:"Vela de arbolito y vela esfera con casita nevada en relieve. Se venden por separado.", isNew:true, added:"2026-11-17"},
+    {img:"imagenes/velones/caja-navidena-verde.jpg", title:"Caja Navideña Verde", tag:"Navidad", desc:"Caja de regalo con velón de reno, vela de copo de nieve y vela en espiral, en verde y blanco.", isNew:true, added:"2026-12-01"},
+    {img:"imagenes/velones/caja-navidena-blanca.jpg", title:"Caja Navideña Blanca", tag:"Navidad", desc:"Caja de regalo con velón de copos de nieve, vela de copo dorado y vela redonda nevada, en blanco.", isNew:true, added:"2026-12-01"}
   ],
   flores: [
     {img:"imagenes/flores/claveles-eternos-blanco.jpg", title:"Ramo de Claveles Eternos", tag:"Blanco clásico", desc:"Claveles preservados en florero de vidrio con moño decorativo."},
@@ -63,7 +65,8 @@ const PRODUCTS = {
     {img:"imagenes/flores/mini-ramo-rosas-amarillas.jpg", title:"Mini Ramo de Rosas Eternas", tag:"Amarillo con lazo verde", desc:"Rosas eternas y flor de nube envueltas en papel, con moño de listón satinado.", isNew:true},
     {img:"imagenes/flores/rosas-liston-marfil-maceta.jpg", title:"Ramo de Rosas de Listón", tag:"Marfil", desc:"Rosas hechas a mano con listón de satín, presentadas en maceta de cerámica con moño.", isNew:true},
     {img:"imagenes/flores/rosas-liston-rosapalo-maceta.jpg", title:"Ramo de Rosas de Listón", tag:"Rosa Palo", desc:"Rosas hechas a mano con listón de satín, presentadas en maceta de cerámica con moño dorado.", isNew:true},
-    {img:"imagenes/flores/centro-mesa-rosas-clavel-dhalia.jpg", title:"Centro de Mesa", tag:"Rosas, Clavel y Dhalia", desc:"Centro de mesa artesanal hecho con listón de satín, presentado en caja decorativa sobre base de pedestal.", isNew:true}
+    {img:"imagenes/flores/centro-mesa-rosas-clavel-dhalia.jpg", title:"Centro de Mesa", tag:"Rosas, Clavel y Dhalia", desc:"Centro de mesa artesanal hecho con listón de satín, presentado en caja decorativa sobre base de pedestal.", isNew:true},
+    {img:"imagenes/flores/taza-rosas-liston-navidad.jpg", title:"Taza de Rosas Navideñas", tag:"Navidad", desc:"Rosas de listón de satín en rojo, verde y marfil, presentadas en una taza.", isNew:true, added:"2026-12-01"}
   ],
   subeniles: [
     {img:"imagenes/subeniles/baby-shower-caja-individual.jpg", title:"Cajita de Jabones Bebé", tag:"Baby Shower", desc:"Mini jabones (osito, biberón, huellita y coche) en caja con ventana y moño de listón."},
