@@ -198,20 +198,67 @@
     }
     const ps = Array.from({ length: Math.round(count) }, () => make(true));
 
-    function heart(s) {
-      ctx.beginPath();
-      ctx.moveTo(0, s * 0.35);
-      ctx.bezierCurveTo(-s, -s * 0.35, -s * 0.45, -s, 0, -s * 0.45);
-      ctx.bezierCurveTo(s * 0.45, -s, s, -s * 0.35, 0, s * 0.35);
-      ctx.fill();
+    function heart(c, s) {
+      c.beginPath();
+      c.moveTo(0, s * 0.35);
+      c.bezierCurveTo(-s, -s * 0.35, -s * 0.45, -s, 0, -s * 0.45);
+      c.bezierCurveTo(s * 0.45, -s, s, -s * 0.35, 0, s * 0.35);
+      c.fill();
     }
-    function petal(s, c1, c2) {
-      const g = ctx.createLinearGradient(0, -s, 0, s);
+    function petal(c, s, c1, c2) {
+      const g = c.createLinearGradient(0, -s, 0, s);
       g.addColorStop(0, c1); g.addColorStop(1, c2);
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, s * 0.55, s, 0, 0, Math.PI * 2);
-      ctx.fill();
+      c.fillStyle = g;
+      c.beginPath();
+      c.ellipse(0, 0, s * 0.55, s, 0, 0, Math.PI * 2);
+      c.fill();
+    }
+
+    // Cada forma (con su brillo y desenfoque) se dibuja UNA vez en un canvas
+    // pequeño y luego solo se copia. Calcular sombras y desenfoques en cada
+    // cuadro era lo que bajaba la portada a ~20 FPS en computadoras.
+    const sprites = new Map();
+    function sprite(p) {
+      const kind = season.id === "navidad" ? (p.light ? "luz" : "chispa") : season.id === "flores-amarillas" && p.pollen ? "polen" : season.id;
+      const size = Math.round(p.size * 2) / 2;
+      const blur = p.blur && !p.light;
+      const key = kind + "|" + size + "|" + (blur ? 1 : 0);
+      let sp = sprites.get(key);
+      if (sp) return sp;
+      const half = Math.ceil((p.light ? size * 4 : size) + 18);
+      const c = document.createElement("canvas");
+      c.width = c.height = Math.ceil(half * 2 * dpr);
+      const x = c.getContext("2d");
+      x.setTransform(dpr, 0, 0, dpr, half * dpr, half * dpr);
+      if (blur) x.filter = "blur(2px)";
+      if (kind === "luz") {
+        const g = x.createRadialGradient(0, 0, 0, 0, 0, size * 4);
+        g.addColorStop(0, "rgba(255,236,190,1)");
+        g.addColorStop(0.3, "rgba(240,180,90,0.6)");
+        g.addColorStop(1, "rgba(240,170,90,0)");
+        x.fillStyle = g;
+        x.fillRect(-size * 4, -size * 4, size * 8, size * 8);
+      } else if (kind === "valentin") {
+        x.shadowColor = "rgba(240,110,140,0.9)"; x.shadowBlur = 14;
+        x.fillStyle = "#f58aa5";
+        heart(x, size);
+      } else if (kind === "madres") {
+        petal(x, size, "#f7c6d2", "#c97891");
+      } else if (kind === "polen") {
+        x.shadowColor = "rgba(255,210,90,1)"; x.shadowBlur = 10;
+        x.fillStyle = "#ffe08a";
+        x.beginPath(); x.arc(0, 0, size * 0.22, 0, Math.PI * 2); x.fill();
+      } else if (kind === "flores-amarillas") {
+        petal(x, size, "#ffe680", "#d9a414");
+      } else {
+        // Navidad: destellos dorados que caen.
+        x.shadowColor = "rgba(255,210,130,1)"; x.shadowBlur = 8;
+        x.fillStyle = "#ffe2a8";
+        x.beginPath(); x.arc(0, 0, size, 0, Math.PI * 2); x.fill();
+      }
+      sp = { c, half };
+      sprites.set(key, sp);
+      return sp;
     }
 
     let t = 0;
@@ -219,49 +266,27 @@
       raf = requestAnimationFrame(frame);
       if (!visible) return;
       t += 1;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalAlpha = 1;
       ctx.clearRect(0, 0, W, H);
       for (let i = 0; i < ps.length; i++) {
         const p = ps[i];
-        ctx.save();
+        const sp = sprite(p);
         if (season.id === "navidad" && p.light) {
           // Titilan en su lugar.
-          const a = p.alpha * (0.55 + 0.45 * Math.sin(t * 0.05 * p.speed * 3 + p.phase));
-          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 4);
-          g.addColorStop(0, `rgba(255,236,190,${a})`);
-          g.addColorStop(0.3, `rgba(240,180,90,${a * 0.6})`);
-          g.addColorStop(1, "rgba(240,170,90,0)");
-          ctx.fillStyle = g;
-          ctx.fillRect(p.x - p.size * 4, p.y - p.size * 4, p.size * 8, p.size * 8);
-          ctx.restore();
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.globalAlpha = p.alpha * (0.55 + 0.45 * Math.sin(t * 0.05 * p.speed * 3 + p.phase));
+          ctx.drawImage(sp.c, p.x - sp.half, p.y - sp.half, sp.half * 2, sp.half * 2);
           continue;
         }
         p.y += rising ? -p.speed : p.pollen ? -p.speed * 0.5 : p.speed;
         p.x += Math.sin(t * 0.012 * p.sway + p.phase) * 0.35;
         p.rot += p.vr;
         if (rising ? p.y < -30 : p.pollen ? p.y < -20 : p.y > H + 30) Object.assign(p, make(false), p.pollen ? { y: H + 10 } : {});
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
+        const cos = Math.cos(p.rot) * dpr, sin = Math.sin(p.rot) * dpr;
+        ctx.setTransform(cos, sin, -sin, cos, p.x * dpr, p.y * dpr);
         ctx.globalAlpha = p.alpha;
-        if (p.blur) ctx.filter = "blur(2px)";
-        if (season.id === "valentin") {
-          ctx.shadowColor = "rgba(240,110,140,0.9)"; ctx.shadowBlur = 14;
-          ctx.fillStyle = "#f58aa5";
-          heart(p.size);
-        } else if (season.id === "madres") {
-          petal(p.size, "#f7c6d2", "#c97891");
-        } else if (season.id === "flores-amarillas") {
-          if (p.pollen) {
-            ctx.shadowColor = "rgba(255,210,90,1)"; ctx.shadowBlur = 10;
-            ctx.fillStyle = "#ffe08a";
-            ctx.beginPath(); ctx.arc(0, 0, p.size * 0.22, 0, Math.PI * 2); ctx.fill();
-          } else petal(p.size, "#ffe680", "#d9a414");
-        } else {
-          // Navidad: destellos dorados que caen.
-          ctx.shadowColor = "rgba(255,210,130,1)"; ctx.shadowBlur = 8;
-          ctx.fillStyle = "#ffe2a8";
-          ctx.beginPath(); ctx.arc(0, 0, p.size, 0, Math.PI * 2); ctx.fill();
-        }
-        ctx.restore();
+        ctx.drawImage(sp.c, -sp.half, -sp.half, sp.half * 2, sp.half * 2);
       }
     }
     frame();

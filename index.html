@@ -351,6 +351,9 @@
     translate: -50% 0;
   }
   .sv-bauble { translate: 0 0; }
+  /* Lo que se mueve sin parar va en su propia capa: así no obliga a redibujar
+     la rama (con su sombra brillante) en cada cuadro. */
+  .sv-bauble, .sv-bow, .sv-card, .sv-flower { will-change: transform; }
 
   /* Día de las Madres: tarjetita kraft amarrada con hilo. */
   .sv-card { position: absolute; right: clamp(1.5rem, 9vw, 9rem); top: 0; display: grid; justify-items: center; transform-origin: 50% 0; }
