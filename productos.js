@@ -55,7 +55,8 @@ const PRODUCTS = {
     {img:"imagenes/velones/velon-renos-navidad.jpg", title:"Velón de Renos", tag:"Navidad", desc:"Velón con reno, copos de nieve y campanita en relieve. Disponible en verde oscuro, verde menta y blanco.", isNew:true, added:"2026-11-17"},
     {img:"imagenes/velones/velas-arbol-esfera-navidad.jpg", title:"Velas Navideñas", tag:"Navidad", desc:"Vela de arbolito y vela esfera con casita nevada en relieve. Se venden por separado.", isNew:true, added:"2026-11-17"},
     {img:"imagenes/velones/caja-navidena-verde.jpg", title:"Caja Navideña Verde", tag:"Navidad", desc:"Caja de regalo con velón de reno, vela de copo de nieve y vela en espiral, en verde y blanco.", isNew:true, added:"2026-12-01"},
-    {img:"imagenes/velones/caja-navidena-blanca.jpg", title:"Caja Navideña Blanca", tag:"Navidad", desc:"Caja de regalo con velón de copos de nieve, vela de copo dorado y vela redonda nevada, en blanco.", isNew:true, added:"2026-12-01"}
+    {img:"imagenes/velones/caja-navidena-blanca.jpg", title:"Caja Navideña Blanca", tag:"Navidad", desc:"Caja de regalo con velón de copos de nieve, vela de copo dorado y vela redonda nevada, en blanco.", isNew:true, added:"2026-12-01"},
+    {img:"imagenes/velones/cajas-navidenas-roja-verde.jpg", title:"Cajas Navideñas", tag:"Navidad", desc:"Caja roja con velón de reno, vela redonda nevada y vela de regalito. Caja verde con velón de reno, vela de arbolito y vela redonda.", isNew:true, added:"2026-12-02"}
   ],
   flores: [
     {img:"imagenes/flores/claveles-eternos-blanco.jpg", title:"Ramo de Claveles Eternos", tag:"Blanco clásico", desc:"Claveles preservados en florero de vidrio con moño decorativo."},
