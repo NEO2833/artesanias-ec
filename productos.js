@@ -33,7 +33,9 @@ const PRODUCTS = {
     {img:"imagenes/jabones/sachet-ambar-algodon.jpg", title:"Sachet Aromático", tag:"Ámbar y Algodón"},
     {img:"imagenes/jabones/sachet-cedro.jpg", title:"Sachet Aromático", tag:"Fragancia Cedro"},
     {img:"imagenes/jabones/sachets-navidad-formas.jpg", title:"Sachets Aromáticos Navideños", tag:"Vestidos para la Navidad", desc:"Estrella, árbol y medallones decorados con naranja seca, canela, piñas y bayas.", wide:true, isNew:true, added:"2026-10-15"},
-    {img:"imagenes/jabones/sachets-navidad-aros.jpg", title:"Sachets Aromáticos Navideños en Aro", tag:"Vestidos para la Navidad", desc:"Aro y medallón decorados con flores secas, ramitas y bayas rojas.", isNew:true, added:"2026-10-15"}
+    {img:"imagenes/jabones/sachets-navidad-aros.jpg", title:"Sachets Aromáticos Navideños en Aro", tag:"Vestidos para la Navidad", desc:"Aro y medallón decorados con flores secas, ramitas y bayas rojas.", isNew:true, added:"2026-10-15"},
+    {img:"imagenes/jabones/jabon-magnesio-lavanda.jpg", title:"Jabón de Magnesio y Lavanda", tag:"Relajante", desc:"¡Nuevo! Jabón artesanal para relajar y aliviar la fatiga muscular. Hecho de magnesio y lavanda.", isNew:true, added:"2026-12-19"},
+    {img:"imagenes/jabones/caja-regalo-jabones-navidad.jpg", title:"Caja de Regalo de Jabones", tag:"Navidad", desc:"Caja kraft con cinco jabones artesanales de distintas formas y aromas, cada uno con lazo dorado, y una toallita blanca. Ideal para regalar en Navidad.", isNew:true, added:"2026-12-19"}
   ],
   velones: [
     {img:"imagenes/velones/velon-te-alto-1.jpg", title:"Velón Aromático", tag:"Té Alto"},
