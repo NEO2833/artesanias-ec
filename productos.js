@@ -23,7 +23,9 @@ const PRODUCTS = {
     {img:"imagenes/jabones/jabon-decorativo-margarita-amarilla.jpg", title:"Jabón Decorativo Margarita", tag:"Amarillo", isNew:true},
     {img:"imagenes/jabones/jabon-suavizante-corazon-aguacate-lavanda.jpg", title:"Jabón Suavizante en Corazón", tag:"Aguacate y Lavanda", desc:"Hidrata y suaviza la piel con aceite natural de aguacate y fragancia de ramas de lavanda.", isNew:true},
     {img:"imagenes/jabones/jabon-unificador-corazon-curcuma-coco-vainilla.jpg", title:"Jabón Unificador de Tono en Corazón", tag:"Cúrcuma, Coco y Vainilla", desc:"Ayuda a borrar manchas oscuras y unificar el tono de la piel, con cúrcuma, esencia de limón y fragancia de coco y vainilla.", isNew:true},
-    {img:"imagenes/jabones/set-jabones-cesta-dia-madres.jpg", title:"Cesta de Jabones Artesanales", tag:"Piel unificada e hidratada", desc:"Jabones artesanales para mantener el tono de tu piel unificado e hidratado.", wide:true, isNew:true}
+    {img:"imagenes/jabones/set-jabones-cesta-dia-madres.jpg", title:"Cesta de Jabones Artesanales", tag:"Piel unificada e hidratada", desc:"Jabones artesanales para mantener el tono de tu piel unificado e hidratado.", wide:true, isNew:true},
+    {img:"imagenes/jabones/jabon-magnesio-lavanda.jpg", title:"Jabón de Magnesio y Lavanda", tag:"Relajante", desc:"¡Nuevo! Jabón artesanal para relajar y aliviar la fatiga muscular. Hecho de magnesio y lavanda.", isNew:true, added:"2026-12-19"},
+    {img:"imagenes/jabones/caja-regalo-jabones-navidad.jpg", title:"Caja de Regalo de Jabones", tag:"Navidad", desc:"Caja kraft con cinco jabones artesanales de distintas formas y aromas, cada uno con lazo dorado, y una toallita blanca. Ideal para regalar en Navidad.", isNew:true, added:"2026-12-19"}
   ],
   sachets: [
     {img:"imagenes/jabones/sachet-lavanda.jpg", title:"Sachet Aromático", tag:"Ramas de Lavanda"},
@@ -33,9 +35,7 @@ const PRODUCTS = {
     {img:"imagenes/jabones/sachet-ambar-algodon.jpg", title:"Sachet Aromático", tag:"Ámbar y Algodón"},
     {img:"imagenes/jabones/sachet-cedro.jpg", title:"Sachet Aromático", tag:"Fragancia Cedro"},
     {img:"imagenes/jabones/sachets-navidad-formas.jpg", title:"Sachets Aromáticos Navideños", tag:"Vestidos para la Navidad", desc:"Estrella, árbol y medallones decorados con naranja seca, canela, piñas y bayas.", wide:true, isNew:true, added:"2026-10-15"},
-    {img:"imagenes/jabones/sachets-navidad-aros.jpg", title:"Sachets Aromáticos Navideños en Aro", tag:"Vestidos para la Navidad", desc:"Aro y medallón decorados con flores secas, ramitas y bayas rojas.", isNew:true, added:"2026-10-15"},
-    {img:"imagenes/jabones/jabon-magnesio-lavanda.jpg", title:"Jabón de Magnesio y Lavanda", tag:"Relajante", desc:"¡Nuevo! Jabón artesanal para relajar y aliviar la fatiga muscular. Hecho de magnesio y lavanda.", isNew:true, added:"2026-12-19"},
-    {img:"imagenes/jabones/caja-regalo-jabones-navidad.jpg", title:"Caja de Regalo de Jabones", tag:"Navidad", desc:"Caja kraft con cinco jabones artesanales de distintas formas y aromas, cada uno con lazo dorado, y una toallita blanca. Ideal para regalar en Navidad.", isNew:true, added:"2026-12-19"}
+    {img:"imagenes/jabones/sachets-navidad-aros.jpg", title:"Sachets Aromáticos Navideños en Aro", tag:"Vestidos para la Navidad", desc:"Aro y medallón decorados con flores secas, ramitas y bayas rojas.", isNew:true, added:"2026-10-15"}
   ],
   velones: [
     {img:"imagenes/velones/velon-te-alto-1.jpg", title:"Velón Aromático", tag:"Té Alto"},
